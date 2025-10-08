@@ -1,10 +1,23 @@
 import 'package:client/feature/auth/view/pages/signup.dart';
+import 'package:client/feature/auth/view_model/auth_viewmodel.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'core/theme.dart';
 
-void main() {
-  runApp(const MyApp());
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  final container = ProviderContainer();
+
+  await container
+      .read(authLoginViewModelProvider.notifier)
+      .initSharePreferences();
+  runApp(
+    UncontrolledProviderScope(
+      container: container,
+      child: const MyApp(),
+    ),
+  );
 }
 
 class MyApp extends StatelessWidget {
